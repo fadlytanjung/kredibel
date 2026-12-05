@@ -28,7 +28,7 @@ COMPANY = WorkspaceCreate.model_validate(
         "profile": {"tradingName": "Synthetic Roasters", "industry": "Food and drink"},
         "timezone": "Asia/Jakarta",
         "bankAccounts": [
-            {"bankName": "Bank Sintetis", "accountNumber": "123-456-4821", "holderName": "SR Ltd"}
+            {"bankName": "Bank Sintetis", "accountNumber": "1234-564821", "holderName": "SR Ltd"}
         ],
     }
 )

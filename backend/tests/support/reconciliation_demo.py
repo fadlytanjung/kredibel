@@ -58,15 +58,15 @@ class RecordedDemoReader(FakeDocumentReader):
         value = InvoicePageReading(
             page=page,
             invoice_number=d["number"],
-            issuer_name=d["issuer"]["name"],
-            buyer_name=d["billTo"]["name"],
-            issuer_tax_id=d["issuer"]["taxId"],
-            buyer_tax_id=d["billTo"]["taxId"],
+            issuer_name=d["issuer"]["party"],
+            buyer_name=d["billTo"]["party"],
+            issuer_tax_id=d["issuer"]["regCode"],
+            buyer_tax_id=d["billTo"]["regCode"],
             currency=d["currency"],
             issue_date_text=f"{date.fromisoformat(d['issueDate']):%d %b %Y}",
             due_date_text=f"{date.fromisoformat(d['dueDate']):%d %b %Y}",
             payment_bank_text=d["payTo"]["bankName"],
-            payment_account_text=d["payTo"]["accountNumber"],
+            payment_account_text=d["payTo"]["acctCode"],
             lines=[
                 InvoiceLineReading(
                     description=i["description"],
@@ -88,7 +88,7 @@ class RecordedDemoReader(FakeDocumentReader):
         issued = datetime.fromisoformat(d["issuedAt"])
         value = ReceiptPageReading(
             page=page,
-            merchant_name=d["merchant"]["name"].upper(),
+            merchant_name=d["merchant"]["party"].upper(),
             receipt_number=d["receiptNo"],
             date_text=f"{issued:%d/%m/%Y}",
             time_text=f"{issued:%H:%M}",

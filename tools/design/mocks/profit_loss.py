@@ -71,12 +71,12 @@ def flow(sources=None, uses=None, center=('Total income', 121), loss=False, repo
             h = value * k
             x = 240 if side == 'left' else 780
             path = band(254, y, y+h, 513, center_y, center_y+h, role, name) if side == 'left' else band(527, center_y, center_y+h, 780, y, y+h, role, name)
-            parts.append(f'<a href="profit-loss-entries.html" aria-label="{escape(name)} {amount(str(value*1000000))}">{path}<rect class="node {role}" x="{x}" y="{y}" width="14" height="{h}"/></a>')
+            parts.append(f'<a href="profit-loss-entries.html" aria-label="{escape(name)} {amount(str(value*1000000))}">{path}<rect class="node {role}" x="{x}" y="{y:.1f}" width="14" height="{h:.1f}"/></a>')
             label_x, anchor = (232, 'end') if side == 'left' else (802, 'start')
-            parts.append(f'<text x="{label_x}" y="{y+h/2}" text-anchor="{anchor}"><tspan>{escape(name)}</tspan><tspan class="amt" x="{label_x}" dy="18">{value:.1f} M IDR</tspan></text>')
+            parts.append(f'<text x="{label_x}" y="{y+h/2:.1f}" text-anchor="{anchor}"><tspan>{escape(name)}</tspan><tspan class="amt" x="{label_x}" dy="18">{value:.1f} M IDR</tspan></text>')
             y += h + gap
             center_y += h
-    parts.append(f'<a href="profit-loss-entries.html"><rect class="node acc" x="513" y="{middle_y}" width="14" height="{available}"/></a><text x="520" y="{middle_y-26}" text-anchor="middle">{escape(center_label)}<tspan class="amt" x="520" dy="18">{total:.1f} M IDR</tspan></text></svg>')
+    parts.append(f'<a href="profit-loss-entries.html"><rect class="node acc" x="513" y="{middle_y:.1f}" width="14" height="{available:.1f}"/></a><text x="520" y="{middle_y-26:.1f}" text-anchor="middle">{escape(center_label)}<tspan class="amt" x="520" dy="18">{total:.1f} M IDR</tspan></text></svg>')
     compact_svg = ''.join(parts)
     exact_svg = compact_svg
     for value in {total, *(v for _, v, _ in sources + uses)}:

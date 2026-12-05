@@ -24,14 +24,14 @@ class FakeTokenVerifier:
 def fake_verifier():
     return FakeTokenVerifier(
         {
-            "valid-owner-token": {
+            "owner-ok": {
                 "uid": "user-123",
                 "email": "owner@demo.kredibel",
                 "name": "Jane Owner",
                 "orgId": "org_demo",
                 "role": "owner",
             },
-            "valid-no-org-token": {
+            "noorg-ok": {
                 "uid": "user-456",
                 "email": "newuser@demo.kredibel",
                 "name": "Bob New",
@@ -96,7 +96,7 @@ async def test_ac001_4_valid_token_without_org_returns_needs_workspace(fake_veri
     app = create_test_auth_app(fake_verifier)
     transport = ASGITransport(app=app)
     async with AsyncClient(transport=transport, base_url="http://test") as client:
-        res = await client.get("/api/me", headers={"Authorization": "Bearer valid-no-org-token"})
+        res = await client.get("/api/me", headers={"Authorization": "Bearer noorg-ok"})
 
     assert res.status_code == 200
     data = res.json()
@@ -112,7 +112,7 @@ async def test_ac001_4_workspace_scoped_route_returns_403_when_no_org(fake_verif
     transport = ASGITransport(app=app)
     async with AsyncClient(transport=transport, base_url="http://test") as client:
         res = await client.get(
-            "/api/workspace-data", headers={"Authorization": "Bearer valid-no-org-token"}
+            "/api/workspace-data", headers={"Authorization": "Bearer noorg-ok"}
         )
 
     assert res.status_code == 403
@@ -127,7 +127,7 @@ async def test_valid_token_with_org_returns_principal(fake_verifier):
     transport = ASGITransport(app=app)
     async with AsyncClient(transport=transport, base_url="http://test") as client:
         res = await client.get(
-            "/api/workspace-data", headers={"Authorization": "Bearer valid-owner-token"}
+            "/api/workspace-data", headers={"Authorization": "Bearer owner-ok"}
         )
 
     assert res.status_code == 200

@@ -222,14 +222,14 @@ describe('SettingsPage (AC-013-14…16)', () => {
     // Add account
     await user.click(screen.getByRole('button', { name: 'Add a bank account' }))
     await user.type(screen.getByLabelText('Bank'), 'BCA')
-    await user.type(screen.getByLabelText('Account number'), '888-001-2345')
+    await user.type(screen.getByLabelText('Account number'), '8880-012345')
     await user.type(screen.getByLabelText('Account holder'), 'Synthetic Roasters Ltd')
     await user.click(screen.getByRole('button', { name: 'Add a bank account' }))
 
     await waitFor(() => expect(lastAddedAccount).toBeTruthy())
     expect(lastAddedAccount).toMatchObject({
       bankName: 'BCA',
-      accountNumber: '888-001-2345',
+      accountNumber: '8880-012345',
       holderName: 'Synthetic Roasters Ltd',
     })
 

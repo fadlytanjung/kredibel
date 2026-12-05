@@ -20,6 +20,47 @@ FILES = {
 }
 
 
+def _slim(doc: dict) -> dict:
+    """Keep only the fields the offline replay harness reads."""
+    doc_type = doc["docType"]
+    if doc_type == "BANK_STATEMENT":
+        return {
+            "file": doc["file"],
+            "docType": doc_type,
+            "rows": [{"credit": r["credit"]} for r in doc["rows"]],
+        }
+    if doc_type in ("SALES_INVOICE", "PURCHASE_INVOICE"):
+        return {
+            "file": doc["file"],
+            "docType": doc_type,
+            "number": doc["number"],
+            "issueDate": doc["issueDate"],
+            "dueDate": doc["dueDate"],
+            "currency": doc["currency"],
+            "issuer": {"party": doc["issuer"]["name"], "regCode": doc["issuer"]["taxId"]},
+            "billTo": {"party": doc["billTo"]["name"], "regCode": doc["billTo"]["taxId"]},
+            "payTo": {
+                "bankName": doc["payTo"]["bankName"],
+                "acctCode": doc["payTo"]["accountNumber"],
+            },
+            "lines": doc["lines"],
+            "subtotal": doc["subtotal"],
+            "vat": doc["vat"],
+            "total": doc["total"],
+        }
+    return {
+        "file": doc["file"],
+        "docType": doc_type,
+        "receiptNo": doc["receiptNo"],
+        "issuedAt": doc["issuedAt"],
+        "merchant": {"party": doc["merchant"]["name"]},
+        "payment": doc["payment"],
+        "items": doc["items"],
+        "vat": doc["vat"],
+        "total": doc["total"],
+    }
+
+
 def main() -> None:
     scenario = build("S1", 1)
     # The card receipt's same generated values as a text PDF, so offline replay needs no OCR.
@@ -27,7 +68,7 @@ def main() -> None:
     card.form = "pdf"
     scenario.files[card.file] = render_receipt_pdf(card)
     source = truth(scenario)
-    selected = [d for d in source["documents"] if d["file"] in FILES]
+    selected = [_slim(d) for d in source["documents"] if d["file"] in FILES]
     assert len(selected) == len(FILES)
     folder = Path(__file__).resolve().parents[2] / "backend/tests/fixtures/reconciliation"
     folder.mkdir(parents=True, exist_ok=True)

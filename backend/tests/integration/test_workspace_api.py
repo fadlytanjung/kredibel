@@ -25,7 +25,7 @@ CREATE = {
     "taxId": "01.234.567.8-901.000",
     "timezone": "Asia/Jakarta",
     "bankAccounts": [
-        {"bankName": "Bank Sintetis", "accountNumber": "123-456-4821", "holderName": "SR Ltd"}
+        {"bankName": "Bank Sintetis", "accountNumber": "1234-564821", "holderName": "SR Ltd"}
     ],
 }
 

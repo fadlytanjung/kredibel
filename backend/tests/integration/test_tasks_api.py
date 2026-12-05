@@ -197,7 +197,7 @@ async def test_ac004_5_reconcile_month_superseded_when_older_generation(base_dep
 async def test_ac004_1_oidc_auth_enforced_when_configured(base_deps):
     """Task endpoints require valid OIDC token when task authentication is configured."""
     deps, _, _ = base_deps
-    verifier = FakeTaskTokenVerifier(valid_tokens={"valid-tasks-oidc-token"})
+    verifier = FakeTaskTokenVerifier(valid_tokens={"oidc-ok"})
     app = create_app(
         settings=Settings(app_role="worker"),
         deps=deps,
@@ -224,7 +224,7 @@ async def test_ac004_1_oidc_auth_enforced_when_configured(base_deps):
         res_ok = await client.post(
             "/tasks/process-document",
             json=payload,
-            headers={"Authorization": "Bearer valid-tasks-oidc-token"},
+            headers={"Authorization": "Bearer oidc-ok"},
         )
         assert res_ok.status_code == 200
         assert res_ok.json()["ok"] is True

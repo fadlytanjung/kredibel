@@ -189,12 +189,12 @@ describe('CreateWorkspaceForm (AC-013-2)', () => {
     expect(created).toEqual([])
 
     await user.clear(screen.getByLabelText('Account number'))
-    await user.type(screen.getByLabelText('Account number'), '123-456-4821')
+    await user.type(screen.getByLabelText('Account number'), '1234-564821')
     await user.click(screen.getByRole('button', { name: 'Start the free trial' }))
 
     await screen.findByText('Welcome question')
     expect(created[0]).toMatchObject({
-      bankAccounts: [{ bankName: 'Bank Sintetis', accountNumber: '123-456-4821', holderName: 'SR Ltd' }],
+      bankAccounts: [{ bankName: 'Bank Sintetis', accountNumber: '1234-564821', holderName: 'SR Ltd' }],
     })
   })
 

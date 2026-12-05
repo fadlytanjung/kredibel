@@ -7,7 +7,7 @@ MASK = "••••"
 
 
 def account_digits(raw: str) -> str:
-    """Digits only: "123-456 7890" and "1234567890" are the same account."""
+    """Digits only: "1234-567890" and "1234567890" are the same account."""
     return re.sub(r"\D", "", raw)
 
 

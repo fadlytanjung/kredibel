@@ -336,7 +336,7 @@
     "s2Title": "Why we process it",
     "s2Body": "We process your documents to read and check them, reconcile each month, produce findings and risk levels, and answer your questions about your own books. We do not use them for anything else.",
     "s3Title": "Who processes it",
-    "s3Body": "Processing runs on Google Cloud and Firebase, acting as our processors: Cloud Run, Gemini, Document AI, Firestore, Cloud Storage and Firebase Authentication. We do not sell your data and we do not share it with third parties for their own purposes.",
+    "s3Body": "Processing runs on Google Cloud and Firebase, acting as our processors: Cloud Run, Gemini, Document AI, Firestore, Cloud Storage and Firebase Authentication. We do not sell your data or disclose it to third parties for their own purposes.",
     "s4Title": "The controls that are always on",
     "s4Body": "Logs carry identifiers rather than document content. Account and ID numbers are stored masked. Content capture is off for real data, so prompts and responses from real documents are not recorded. Access is scoped to a workspace and its members.",
     "s5Title": "Keeping and deleting",

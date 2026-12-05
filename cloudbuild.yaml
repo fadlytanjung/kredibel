@@ -136,7 +136,7 @@ steps:
           --image="asia-southeast1-docker.pkg.dev/$PROJECT_ID/kredibel/app:$_COMMIT_SHA" \
           --region=asia-southeast1 \
           --service-account="kredibel-web@$PROJECT_ID.iam.gserviceaccount.com" \
-          --set-env-vars=APP_ROLE=web,GOOGLE_CLOUD_PROJECT=$PROJECT_ID,FIRESTORE_DATABASE=kredibel,DEMO_TEMPLATE_ORG=org_demo_template,DEMO_ACCOUNT_EMAIL=demo@kredibel.app,DEMO_ACCOUNT_PASSWORD=Kredibel-Demo-2026 \
+          --update-env-vars=APP_ROLE=web,GOOGLE_CLOUD_PROJECT=$PROJECT_ID,FIRESTORE_DATABASE=kredibel,DEMO_TEMPLATE_ORG=org_demo_template,DEMO_ACCOUNT_EMAIL=demo@kredibel.app \
           --command=python --args=-m,scripts.demo_account \
           --max-retries=1 --task-timeout=600
 

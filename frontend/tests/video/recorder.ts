@@ -22,7 +22,7 @@ export const PACK = path.join(ROOT, 'tools/synthetic/out/demo-aug-oct/pack')
 // The same books a month earlier: July's files arrive late in the upload scene (make video makes them).
 export const JULY = path.join(ROOT, 'tools/synthetic/out/demo-shift5/S1/seed-1')
 export const EMAIL = process.env.DEMO_ACCOUNT_EMAIL ?? 'demo@kredibel.app'
-export const PASSWORD = process.env.DEMO_ACCOUNT_PASSWORD ?? 'Kredibel-Demo-2026'
+export const PASSWORD = process.env.DEMO_ACCOUNT_PASSWORD ?? ''
 
 interface Sentence {
   text: string

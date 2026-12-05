@@ -214,7 +214,7 @@ video-silent: ## The demo video without captions or sound, to dub over (tools/vi
 video-featured: ## The 90-second cut (tools/video/featured): voice it, record it on production with the demo account (resets it), cut it under 90 s and 15 MB; CAMERA=intro.mp4 puts the presenter's own clip first (CAMERA_FROM, CAMERA_TO: the seconds to keep)
 	cd backend && uv run python ../tools/video/narrate.py --cut featured
 	cd tools/synthetic && uv run kredibel-synth demo --shift-months 5 --per-month 100 --out out/demo-shift5 >/dev/null
-	cd backend && DEMO_TEMPLATE_ORG="$$(gcloud secrets versions access latest --secret=kredibel-env --project=$(PROJECT_ID) | sed -n 's/^DEMO_TEMPLATE_ORG=//p' | tr -d '"')" DEMO_ACCOUNT_EMAIL="$(or $(DEMO_ACCOUNT_EMAIL),demo@kredibel.app)" DEMO_ACCOUNT_PASSWORD="$(or $(DEMO_ACCOUNT_PASSWORD),Kredibel-Demo-2026)" uv run python -m scripts.demo_account
+	cd backend && DEMO_TEMPLATE_ORG="$$(gcloud secrets versions access latest --secret=kredibel-env --project=$(PROJECT_ID) | sed -n 's/^DEMO_TEMPLATE_ORG=//p' | tr -d '"')" DEMO_ACCOUNT_EMAIL="$(or $(DEMO_ACCOUNT_EMAIL),demo@kredibel.app)" DEMO_ACCOUNT_PASSWORD="$(DEMO_ACCOUNT_PASSWORD)" uv run python -m scripts.demo_account
 	cd frontend && VIDEO_CUT=featured VIDEO_RESET=0 npx playwright test -c playwright.video.config.ts tests/video/featured.spec.ts
 	python3 tools/video/edit.py --cut featured $(if $(CAMERA),--camera "$(CAMERA)",) $(if $(CAMERA_FROM),--camera-from $(CAMERA_FROM),) $(if $(CAMERA_TO),--camera-to $(CAMERA_TO),)
 

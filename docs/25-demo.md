@@ -9,7 +9,7 @@ numbers are invented, and every page is watermarked "SYNTHETIC — FOR TESTING".
 |---|---|
 | Where | <https://kredibel-app.web.app/login> (or <https://kredibel.app/login>) |
 | Email | `demo@kredibel.app` |
-| Password | `Kredibel-Demo-2026` |
+| Password | Configured via `DEMO_ACCOUNT_PASSWORD` (not stored in the repository) |
 
 Write the email and password in the form below **Sign in with Google** and press **Sign in** (no
 Google account needed). Anyone can use this account at the same time, so what you change, someone
